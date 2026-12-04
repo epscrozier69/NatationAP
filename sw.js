@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'natationap-v3';
+const CACHE_VERSION = 'natationap-v4';
 const SHELL_URLS = [
   './NatationAP.html',
   './manifest.webmanifest',
