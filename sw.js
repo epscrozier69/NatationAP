@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'natationap-04/12/2026-1';
+const CACHE_VERSION = 'natationap-07/12/2026-1';
 const SHELL_URLS = [
   './NatationAP.html',
   './manifest.webmanifest',
@@ -9,9 +9,17 @@ const SHELL_URLS = [
 ];
 
 self.addEventListener('install', function(event){
+  // Mise en cache fichier par fichier : un échec ponctuel (CDN GitHub Pages
+  // temporairement indisponible) sur un fichier ne doit pas empêcher la mise
+  // en cache des autres (contrairement à cache.addAll, qui est tout-ou-rien
+  // et aurait laissé l'application sans aucun cache hors ligne).
   event.waitUntil(
     caches.open(CACHE_VERSION).then(function(cache){
-      return cache.addAll(SHELL_URLS);
+      return Promise.all(SHELL_URLS.map(function(url){
+        return fetch(url, { cache: 'reload' }).then(function(res){
+          if(res && res.ok) return cache.put(url, res);
+        }).catch(function(){});
+      }));
     })
   );
   self.skipWaiting();
