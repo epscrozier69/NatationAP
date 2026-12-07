@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'natationap-07/12/2026-1';
+const CACHE_VERSION = 'natationap-07/12/2026-2';
 const SHELL_URLS = [
   './NatationAP.html',
   './manifest.webmanifest',
@@ -28,7 +28,7 @@ self.addEventListener('install', function(event){
 self.addEventListener('activate', function(event){
   event.waitUntil(
     caches.keys().then(function(keys){
-      return Promise.all(keys.filter(function(k){ return k !== CACHE_VERSION; }).map(function(k){ return caches.delete(k); }));
+      return Promise.all(keys.filter(function(k){ return k.indexOf('natationap-') === 0 && k !== CACHE_VERSION; }).map(function(k){ return caches.delete(k); }));
     })
   );
   self.clients.claim();
