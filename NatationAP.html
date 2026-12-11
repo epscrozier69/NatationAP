@@ -293,7 +293,7 @@ footer.app-footer{max-width:1400px; margin:24px auto 0; padding:0 clamp(14px,4vw
 
 </main>
 
-<footer class="app-footer">EPS : Natation Autorisation de Sortie — 2026-2027 · Données synchronisées via Google Sheets · v. 07/12/2026-2</footer>
+<footer class="app-footer">EPS : Natation Autorisation de Sortie — 2026-2027 · Données synchronisées via Google Sheets · v. 11/12/2026-1</footer>
 
 <div class="toast-container" id="toastContainer"></div>
 
@@ -487,6 +487,9 @@ function fetchFromSheet(opts){
   if(!configUrl){ setSyncStatus('local'); return Promise.resolve(false); }
   setSyncStatus('syncing');
   return apiGet('getData').then(function(data){
+    if(!data.length && students.length){
+      throw new Error('Réponse serveur vide alors que des données locales existent (ignorée par sécurité, voir manuel-utilisateur.md).');
+    }
     students = mergeServerWithPending(data.map(mapServerRow));
     saveLocal();
     setSyncStatus(pendingIds.size ? 'pending' : 'synced');
@@ -612,6 +615,9 @@ function flushPending(opts){
 
   setSyncStatus('syncing');
   return apiGet('getData').then(function(latest){
+    if(!latest.length && students.length > rows.length){
+      throw new Error('Réponse serveur vide alors que des données locales existent (ignorée par sécurité, voir manuel-utilisateur.md).');
+    }
     var merged = latest.map(mapServerRow);
     rows.forEach(function(row){
       var target = merged.find(function(m){ return m.id===row.id; });

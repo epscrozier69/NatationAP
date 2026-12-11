@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'natationap-07/12/2026-2';
+const CACHE_VERSION = 'natationap-11/12/2026-1';
 const SHELL_URLS = [
   './NatationAP.html',
   './manifest.webmanifest',
